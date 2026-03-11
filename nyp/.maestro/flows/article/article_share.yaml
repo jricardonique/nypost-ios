@@ -1,0 +1,8 @@
+appId: com.nypost.iphone.enterprise
+---
+# When run from smoke suite, app is already launched and onboarding skipped
+- tapOn:
+    id: Article.image
+- tapOn: share
+- assertVisible:
+    id: UIActivityContentView

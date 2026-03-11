@@ -1,0 +1,12 @@
+appId: com.nypost.iphone.enterprise
+---
+# When run from smoke suite, app is already launched and onboarding skipped
+- tapOn:
+    id: Article.image
+- scrollUntilVisible:
+    element:
+      id: Text.view
+      index: 2
+- assertVisible:
+    id: Text.view
+    index: 2

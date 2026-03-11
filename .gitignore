@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Test credentials – never commit
+nyp/.maestro/config/.env
+
+# Allure output (optional – remove if you want to commit reports)
+nyp/.maestro/allure-results/
+nyp/.maestro/allure-report/
+nyp/allure-report/

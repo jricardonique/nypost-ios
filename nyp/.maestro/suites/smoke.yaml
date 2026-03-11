@@ -1,0 +1,14 @@
+appId: com.nypost.iphone.enterprise
+---
+# Launch app once so all flows run without reinstalling/relaunching
+- launchApp:
+    clearState: true
+# Skip onboarding once for the whole suite
+- runFlow: ../subflows/skip_onboarding_legacy.yaml
+- runFlow: ../flows/article/article_reading.yaml
+- runFlow: ../flows/article/article_save.yaml
+- runFlow: ../flows/article/article_share.yaml
+- runFlow: ../flows/feed/latest_stories_feed.yaml
+- runFlow: ../flows/feed/top_stories_feed.yaml
+- runFlow: ../flows/article/sports_plus_article_reading.yaml
+

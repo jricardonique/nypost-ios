@@ -1,0 +1,17 @@
+appId: com.nypost.iphone.enterprise
+---
+# When run from smoke suite, app is already launched and onboarding skipped
+- runFlow: ../../subflows/login_helper.yaml
+- tapOn: Done
+- tapOn: Sports
+- tapOn:
+    id: logoPostPlusTag
+- tapOn:
+    id: Article.title
+- scrollUntilVisible:
+    element:
+      id: Text.view
+      index: 1
+- assertVisible:
+    id: Text.view
+    index: 1

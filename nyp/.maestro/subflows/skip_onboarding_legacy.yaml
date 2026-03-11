@@ -1,0 +1,8 @@
+appId: com.nypost.iphone.enterprise
+---
+# When run from smoke suite, app is already launched; run app first if running this subflow alone
+- tapOn: CONTINUE
+- tapOn: TURN ON NOTIFICATIONS
+- tapOn: CONTINUE
+- tapOn: CONTINUE
+- tapOn: CONTINUE

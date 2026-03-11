@@ -1,0 +1,14 @@
+appId: com.nypost.iphone.enterprise
+---
+- launchApp:
+    clearState: true
+- runFlow: subflow.yaml
+- tapOn:
+    id: Article.image
+- tapOn: bookmark
+- tapOn: Back
+- tapOn: ic sections
+- scrollUntilVisible:
+    element:
+      text: Saved Articles
+- tapOn: Saved Articles

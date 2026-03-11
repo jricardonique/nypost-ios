@@ -1,0 +1,14 @@
+appId: com.nypost.iphone.enterprise
+---
+- tapOn: iconsAppBarIOsUser
+- tapOn: Register or Log In
+- tapOn: Already have an account? Log In.
+- tapOn: Email Address
+- inputText: ${NYP_EMAIL}
+- tapOn: Password
+- inputText: ${NYP_PASSWORD}
+- tapOn:
+    text: LOG IN
+    index: 1
+- tapOn: Not Now
+- assertVisible: Signed in as jnique.consultant@nypost.com
