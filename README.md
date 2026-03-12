@@ -22,6 +22,34 @@ Test credentials are loaded from environment variables (e.g. for login flows).
 
 **Do not commit `.env`**; keep it local or use CI secrets.
 
+## Run from GitHub (fresh clone)
+
+To run at least one flow using the repo from GitHub:
+
+1. **Clone the repo**
+   ```bash
+   git clone git@github.com:jricardonique/automation-tests-ios.git
+   cd automation-tests-ios
+   ```
+
+2. **Install Maestro** (if needed): [maestro.mobile.dev](https://maestro.mobile.dev/)
+
+3. **Have the NY Post app** installed on your iOS Simulator or device (bundle ID `com.nypost.iphone.enterprise` for smoke).
+
+4. **Run one flow or the smoke suite**
+   - **Smoke suite** (launches app once, then runs all smoke flows):
+     ```bash
+     cd nyp/.maestro
+     ./run.sh suites/smoke.yaml
+     ```
+   - **Single flow** (app must already be open and past onboarding):
+     ```bash
+     cd nyp/.maestro
+     ./run.sh flows/article/article_reading.yaml
+     ```
+
+   For flows that need login (e.g. sports plus), create `nyp/.maestro/config/.env` from `.env.example` and set `NYP_EMAIL` and `NYP_PASSWORD`. Otherwise `run.sh` works without `.env`.
+
 ## Running tests
 
 ### Smoke suite (recommended)

@@ -1,12 +1,17 @@
 #!/bin/bash
-set -a
-source "$(dirname "$0")/config/.env"
-set +a
+SCRIPT_DIR="$(dirname "$0")"
+ENV_FILE="$SCRIPT_DIR/config/.env"
 
-# Dynamically build -e flags from every variable in .env
-ENV_FLAGS=$(grep -v '^#' "$(dirname "$0")/config/.env" | grep '=' | while read -r line; do
-  echo "-e $line"
-done | tr '\n' ' ')
+# Load .env if it exists (optional for flows that don't need login)
+ENV_FLAGS=""
+if [[ -f "$ENV_FILE" ]]; then
+  set -a
+  source "$ENV_FILE"
+  set +a
+  ENV_FLAGS=$(grep -v '^#' "$ENV_FILE" | grep '=' | while read -r line; do
+    echo "-e $line"
+  done | tr '\n' ' ')
+fi
 
 mkdir -p allure-results
 
