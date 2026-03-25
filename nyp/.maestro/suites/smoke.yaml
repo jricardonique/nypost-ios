@@ -11,4 +11,3 @@ appId: com.nypost.iphone.enterprise
 - runFlow: ../flows/feed/latest_stories_feed.yaml
 - runFlow: ../flows/feed/top_stories_feed.yaml
 - runFlow: ../flows/article/sports_plus_article_reading.yaml
-

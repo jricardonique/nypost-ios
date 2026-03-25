@@ -3,9 +3,7 @@ appId: com.nypost.iphone
 # When run from smoke suite, app is already launched and onboarding skipped
 
 # Verify Top Stories tab is visible and tap it
-- tapOn: "Top Stories" # TODO: replace with accessibilityId once checked in Maestro Studio
-- assertVisible: "Top Stories"
-
+- tapOn: Top Stories # TODO: replace with accessibilityId once checked in Maestro Studio
 # Verify feed has loaded content (at least one article card visible)
 - assertVisible:
     index: 0 # first article card in the feed

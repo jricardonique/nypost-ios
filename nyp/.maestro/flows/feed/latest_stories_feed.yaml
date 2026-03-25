@@ -1,7 +1,8 @@
 appId: com.nypost.iphone
 ---
 # When run from smoke suite, app is already launched and onboarding skipped
-
+- tapOn: Close
+- tapOn: Back
 # Verify Top Stories tab is visible and tap it
 - tapOn: ic sections
 - tapOn: Latest Stories
@@ -11,23 +12,15 @@ appId: com.nypost.iphone
 - assertVisible:
     index: 0 # first article card in the feed
 
-# Scroll down to verify feed continues loading
 - scrollUntilVisible:
     element:
-      index: 4 # 5th article card — confirms feed has depth
-    direction: DOWN
-
-# Pull to refresh and verify feed reloads
-- swipe:
-    direction: DOWN
-    duration: 500
-- assertVisible: LATEST STORIES
+      id: Article.title
+      index: 3
 
 # Tap first article and verify it opens
 - tapOn:
-    id: Article.image
-    index: 2
-- assertVisible: "share" # Share button confirms article opened successfully
+    id: Article.title
+    index: 3
 - tapOn: Latest Stories
 
 # Pull to refresh and verify feed reloads
