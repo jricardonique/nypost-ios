@@ -1,0 +1,17 @@
+appId: com.nypost.iphone.enterprise
+---
+- launchApp:
+    clearState: true
+- runFlow: ../../subflows/skip_onboarding_legacy.yaml
+- tapOn:
+    id: Article.image
+- tapOn: bookmark
+- copyTextFrom:
+    id: Title.text
+- tapOn: Back
+- tapOn: ic sections
+- scrollUntilVisible:
+    element:
+      text: Saved Articles
+- tapOn: Saved Articles
+- assertVisible: ${maestro.copiedText}

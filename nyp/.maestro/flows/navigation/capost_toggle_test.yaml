@@ -1,0 +1,8 @@
+appId: com.nypost.iphone.enterprise
+---
+- launchApp:
+    clearState: true
+- runFlow: ../../subflows/skip_onboarding_legacy.yaml
+- tapOn: CA
+- assertVisible:
+    id: logoCaliforniaPost

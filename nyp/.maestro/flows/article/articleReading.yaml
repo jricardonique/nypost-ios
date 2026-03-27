@@ -10,3 +10,4 @@ appId: com.nypost.iphone.enterprise
 - assertVisible:
     id: Text.view
     index: 2
+

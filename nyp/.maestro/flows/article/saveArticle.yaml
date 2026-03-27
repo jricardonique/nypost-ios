@@ -1,12 +1,13 @@
 appId: com.nypost.iphone.enterprise
 ---
 # When run from smoke suite, app is already launched and onboarding skipped
-#- tapOn:
-#   id: Article.image
 - tapOn: bookmark
+- copyTextFrom:
+    id: Title.text
 - tapOn: Back
 - tapOn: ic sections
 - scrollUntilVisible:
     element:
       text: Saved Articles
 - tapOn: Saved Articles
+- assertVisible: ${maestro.copiedText}

@@ -5,9 +5,9 @@ appId: com.nypost.iphone.enterprise
     clearState: true
 # Skip onboarding once for the whole suite
 - runFlow: ../subflows/skip_onboarding_legacy.yaml
-- runFlow: ../flows/article/article_reading.yaml
-- runFlow: ../flows/article/article_save.yaml
-- runFlow: ../flows/article/article_share.yaml
-- runFlow: ../flows/feed/latest_stories_feed.yaml
-- runFlow: ../flows/feed/top_stories_feed.yaml
-- runFlow: ../flows/article/sports_plus_article_reading.yaml
+- runFlow: ../flows/article/articleReading.yaml
+- runFlow: ../flows/article/saveArticle.yaml
+- runFlow: ../flows/article/shareArticle.yaml
+- runFlow: ../flows/feed/latestStories_feed.yaml
+- runFlow: ../flows/feed/topStories_feed.yaml
+- runFlow: ../flows/article/sportsPlus_articleReading.yaml

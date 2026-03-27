@@ -1,0 +1,10 @@
+appId: com.nypost.iphone.enterprise
+---
+- launchApp:
+    clearState: true
+- tapOn: Top Stories
+- tapOn:
+    id: Article.image
+- tapOn: share
+- assertVisible:
+    id: UIActivityContentView

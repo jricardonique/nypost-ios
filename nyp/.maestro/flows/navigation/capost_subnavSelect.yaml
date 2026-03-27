@@ -1,0 +1,16 @@
+appId: com.nypost.iphone.enterprise
+---
+- runFlow: ../../subflows/skip_onboarding_legacy.yaml
+- tapOn: CA
+- assertVisible:
+    id: logoCaliforniaPost
+- tapOn: Sports
+- tapOn: Tech
+- tapOn: Photos
+- tapOn: Video
+- assertVisible:
+    id: Article.title
+
+
+
+

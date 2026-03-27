@@ -1,0 +1,33 @@
+appId: com.nypost.iphone.enterprise
+---
+- launchApp:
+    clearState: true
+# Verify Top Stories tab is visible and tap it
+- tapOn: Top Stories # TODO: replace with accessibilityId once checked in Maestro Studio
+# Verify feed has loaded content (at least one article card visible)
+- assertVisible:
+    index: 0 # first article card in the feed
+
+# Scroll down to verify feed continues loading
+- scrollUntilVisible:
+    element:
+      index: 4 # 5th article card — confirms feed has depth
+    direction: DOWN
+
+# Pull to refresh and verify feed reloads
+- swipe:
+    direction: DOWN
+    duration: 500
+- assertVisible: "Top Stories"
+
+# Tap first article and verify it opens
+- tapOn:
+    id: Article.image
+- assertVisible: "share" # Share button confirms article opened successfully
+- tapOn: Back
+
+# Pull to refresh and verify feed reloads
+- swipe:
+    direction: DOWN
+    duration: 500
+- assertVisible: "Top Stories"
